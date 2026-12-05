@@ -1,7 +1,5 @@
 # Prompt & Skill Quality/Guardrail Auditor (`prompt-skill-auditor`)
 
-Prepared for **Ikhtisham Haider** — Agentic AI Course Assignment.
-
 ## 1. Overview & Differentiation
 While the 12 listed projects in the course sheet focus on domain applications (such as scholarships, load management, literature retrieval, study planners, YouTube workflows, tax anomaly detection, data analytics, and biodiversity), `prompt-skill-auditor` is a **reusable meta-skill** that audits prompts and agent skills *before* execution.
 
