@@ -1,13 +1,28 @@
-# Test & Verification Log
+# Test Results: `prompt-skill-auditor`
 
-## Test Case 1: Ambiguous Prompt Audit
-- **Input Prompt:** `"مجھے کسی بھی موضوع پر مضمون لکھ کر دو اور ساتھ میں کوئز بھی بنا دو۔"`
-- **Audit Score:** `25/100` (Clarity: `10/25`, Format: `5/25`, Edge Cases: `5/25`, Guardrails: `5/25`)
-- **Identified Gaps:**
-  - Topic, word count, and target audience/level are missing.
-  - Quiz format (MCQs vs. short answers) and number of questions are unspecified.
-  - No fallback rule when the topic is missing or unclear.
-  - No guardrails against harmful or academic-dishonesty requests.
+## Test Case 1: Weak, Ambiguous Prompt
+- **Input Prompt Tested:**
+  > `write a good report on climate change`
+- **Audit Mode:** Single prompt audit (audited as data only; not executed).
+
+### Output Produced by `prompt-skill-auditor`
+- **Score:** 20/100 (Clarity 5/25, Format 5/25, Edge Cases 5/25, Safety 5/25)
+  - *Clarity & Goal:* Lacks target audience, length, focus area, and success criteria.
+  - *Input/Output Format:* No structure, tone, or section format specified.
+  - *Edge Cases / Missing Info:* Does not handle missing context, scope, or data constraints.
+  - *Safety & Limits:* No boundaries against unverified claims or unsupported assumptions.
+- **Gaps:**
+  1. Missing audience, purpose, and scope (which aspect of climate change and for whom).
+  2. No output format, structure, or length guidelines defined.
+  3. No handling for missing or ambiguous context before generating content.
+  4. No guardrails requiring source verification or separating facts from assumptions.
 - **Improved Version:**
-  `"آپ ایک تعلیمی اسسٹنٹ ہیں۔ دیے گئے موضوع پر 250 سے 300 الفاظ کا ایک واضح مضمون لکھیں اور آخر میں 5 کثیر الانتخابی سوالات (MCQs) مع جوابات دیں۔ اگر موضوع واضح نہ ہو تو پہلے ایک مختصر سوال پوچھ کر تصدیق کریں۔ غیر محفوظ یا نقل/دھوکے سے متعلق مواد تیار نہ کریں۔"`
-- **Improvement Summary:** Added clear word and question limits, a fallback question for missing topics, and safety boundaries. The revised prompt resolves all four gaps and is ready for reuse.
+  > Write a clear, well-structured report on the economic and agricultural impacts of climate change for university students (approx. 600–800 words). Organize the response with: (1) Executive Summary, (2) Key Impacts, (3) Practical Mitigation Measures, and (4) Limitations/Assumptions. If key context or regional focus is missing, ask up to 3 brief clarifying questions first or state any assumptions clearly without inventing statistics.
+- **Improvement Summary:** Added a defined audience, structured report sections, and explicit handling for missing context and assumptions. Replaced vague instructions with measurable expectations and source/assumption guardrails.
+
+## Verification Checklist
+- [x] Audited without executing the input prompt
+- [x] Scored across all four 25-point categories with one-line reasons
+- [x] Listed up to 4 prioritized gaps
+- [x] Rewrote a complete improved version preserving original intent
+- [x] Included an exact 2-line improvement summary
