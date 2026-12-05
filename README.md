@@ -17,7 +17,7 @@ A reusable agent skill (`prompt-skill-auditor`) that audits a prompt or skill **
    - **Safety & Limits:** Boundaries, refusal of misuse, and prompt-injection resistance.
 4. **Output Format:** Returns the score breakdown, up to 4 prioritized gaps, a complete improved version, and an exact 2-line improvement summary.
 
-## Assignment Context
+## Context
 - **Task:** Identify, extend, test, and document a reusable agent skill in GitHub.
 - **Approach:** Built a meta-skill (`prompt-skill-auditor`) that validates and strengthens prompts/skills before execution rather than acting as a single-domain research agent.
 - 
