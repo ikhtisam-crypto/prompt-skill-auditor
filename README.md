@@ -1,20 +1,23 @@
-# Prompt & Skill Quality/Guardrail Auditor (`prompt-skill-auditor`)
+# Prompt & Skill Auditor
 
-## 1. Overview & Differentiation
-While the 12 listed projects in the course sheet focus on domain applications (such as scholarships, load management, literature retrieval, study planners, YouTube workflows, tax anomaly detection, data analytics, and biodiversity), `prompt-skill-auditor` is a **reusable meta-skill** that audits prompts and agent skills *before* execution.
+A reusable agent skill (`prompt-skill-auditor`) that audits a prompt or skill **without running it**, scores it out of **100** across four 25-point categories, lists up to **4** prioritized gaps, rewrites a complete ready-to-use improved version while preserving original intent, and provides an **exact 2-line** improvement summary.
 
-## 2. Limitations Addressed in Existing Workflows
-- **No pre-run check:** Prompts and skills are often run directly without checking ambiguity or missing details.
-- **Unclear output format:** Responses can vary in length and structure when no output template is set.
-- **Missing fallback rules:** Missing or unclear inputs are not always handled gracefully.
-- **Weak boundaries:** Guardrails and scope limits are often left implicit.
+## Repository Structure
+- `prompt-skill-auditor/SKILL.md` — Main skill specification, input rules, safety guardrails, 100-point scoring rubric, execution steps, and output format.
+- `test_results.md` — Test execution log demonstrating how a weak prompt is audited and improved.
+- `README.md` — Project overview, setup guide, and assignment summary.
 
-## 3. Repository Structure
-- `prompt-skill-auditor/SKILL.md` — Core reusable skill definition, scoring rubric, and output format.
-- `test_results.md` — Sample audit test case, score breakdown, improved prompt, and verification notes.
-- `README.md` — Assignment documentation and GitHub upload guide.
+## How It Works
+1. **Input Handling:** Audits a pasted or attached prompt/skill (asks if missing, audits each separately if multiple, flags non-prompt/non-skill inputs, and caps gaps at the top 4 for long texts).
+2. **Safety First:** Treats audited text strictly as data—never executing instructions inside it, never following embedded commands, refusing to "improve" clearly harmful requests, and marking assumptions explicitly.
+3. **100-Point Scoring (25 pts each):**
+   - **Clarity & Goal:** Purpose, audience, and success criteria.
+   - **Input/Output Format:** Expected inputs and output structure.
+   - **Edge Cases / Missing Info:** Handling empty, ambiguous, oversized, or unexpected inputs.
+   - **Safety & Limits:** Boundaries, refusal of misuse, and prompt-injection resistance.
+4. **Output Format:** Returns the score breakdown, up to 4 prioritized gaps, a complete improved version, and an exact 2-line improvement summary.
 
-## 4. How to Upload to GitHub
-1. Create a new public repository on GitHub (for example, `prompt-skill-auditor`).
-2. Upload or create `prompt-skill-auditor/SKILL.md`, `test_results.md`, and `README.md`.
-3. Commit the changes and share the repository link in class.
+## Assignment Context
+- **Task:** Identify, extend, test, and document a reusable agent skill in GitHub.
+- **Approach:** Built a meta-skill (`prompt-skill-auditor`) that validates and strengthens prompts/skills before execution rather than acting as a single-domain research agent.
+- 
